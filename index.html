@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./src/index.css">
+  </head>
+  <body class="bg-[#050505] text-white selection:bg-emerald-500/30 overflow-x-hidden">
+    <!-- Chatbot Button -->
+    <button id="chat-toggle" class="fixed bottom-8 right-8 w-14 h-14 rounded-full bg-emerald-500 text-black flex items-center justify-center shadow-2xl z-[60] hover:scale-110 transition-transform duration-300">
+      <i data-lucide="message-square" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Chatbot Window -->
+    <div id="chat-window" class="fixed bottom-24 right-8 w-[350px] h-[500px] glass rounded-2xl z-[60] flex flex-col overflow-hidden hidden opacity-0 translate-y-10 transition-all duration-300 border border-white/10">
+      <div class="p-4 border-bottom border-white/10 flex justify-between items-center bg-white/5">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="text-xs uppercase tracking-widest font-medium">Lumina AI</span>
+        </div>
+        <button id="chat-close" class="text-white/40 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-hide">
+        <div class="flex flex-col gap-1 max-w-[80%]">
+          <div class="bg-white/5 p-3 rounded-2xl rounded-tl-none text-sm text-white/80">
+            Hello! I'm Lumina's AI assistant. How can I help you today?
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-white/10 bg-white/5">
+        <form id="chat-form" class="flex gap-2">
+          <input 
+            type="text" 
+            id="chat-input" 
+            placeholder="Ask me anything..." 
+            class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-emerald-500/50 transition-colors"
+          />
+          <button type="submit" class="w-10 h-10 rounded-full bg-emerald-500 text-black flex items-center justify-center hover:bg-emerald-400 transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="root">
+      <!-- Navigation -->
+      <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-6 py-8 flex justify-between items-center mix-blend-difference">
+        <div class="text-white font-serif italic text-2xl tracking-tighter opacity-0 translate-x-[-20px] transition-all duration-500" id="logo">
+          Lumina.
+        </div>
+        
+        <div class="hidden md:flex gap-12 text-white/60 text-xs uppercase tracking-[0.2em] font-medium">
+          <a href="#work" class="hover:text-white transition-colors">Work</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="fixed inset-0 bg-black z-[60] flex flex-col items-center justify-center gap-8 hidden opacity-0 translate-y-[-20px] transition-all duration-300">
+        <button id="menu-close" class="absolute top-8 right-6 text-white">
+          <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#work" class="text-4xl font-serif italic text-white hover:text-emerald-400 transition-colors mobile-link">Work</a>
+        <a href="#about" class="text-4xl font-serif italic text-white hover:text-emerald-400 transition-colors mobile-link">About</a>
+        <a href="#contact" class="text-4xl font-serif italic text-white hover:text-emerald-400 transition-colors mobile-link">Contact</a>
+      </div>
+
+      <!-- Hero Section -->
+      <section class="relative h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20">
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-emerald-500/20 rounded-full blur-[120px] animate-pulse"></div>
+        </div>
+
+        <div class="relative z-10 text-center">
+          <div class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-8 font-mono opacity-0 translate-y-[20px] transition-all duration-700 delay-200 hero-animate">
+            Digital Artisan & Neural Architect
+          </div>
+          
+          <h1 class="text-[15vw] md:text-[12vw] leading-[0.85] font-serif italic tracking-tighter mb-12 opacity-0 translate-y-[40px] transition-all duration-1000 delay-400 hero-animate">
+            Crafting <br/>
+            <span class="text-emerald-500">Elegance.</span>
+          </h1>
+
+          <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-0 transition-opacity duration-1000 delay-1000 hero-animate">
+            <span class="text-[10px] uppercase tracking-widest font-mono text-white/40">Scroll to Explore</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce text-white/40"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Work Section -->
+      <section id="work" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="flex justify-between items-end mb-24">
+          <h2 class="text-6xl md:text-8xl font-serif italic tracking-tighter">Selected <br/>Works</h2>
+          <div class="text-right hidden md:block">
+            <p class="text-white/40 text-xs uppercase tracking-widest font-mono mb-2">Portfolio</p>
+            <p class="text-white/60 text-sm italic font-serif">2022 — 2024</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-32" id="projects-grid">
+          <!-- Projects will be injected here or hardcoded -->
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-32 bg-white text-black">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+          <div class="relative aspect-square rounded-3xl overflow-hidden">
+            <img src="https://picsum.photos/seed/profile/800/800" alt="Profile" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+          </div>
+          
+          <div class="space-y-12">
+            <h2 class="text-6xl md:text-8xl font-serif italic tracking-tighter">The Vision.</h2>
+            <p class="text-xl md:text-2xl leading-relaxed font-serif italic text-black/80">
+              I believe that design is not just how it looks, but how it feels. My work sits at the intersection of human emotion and technical precision.
+            </p>
+            
+            <div class="grid grid-cols-2 gap-8 pt-12 border-t border-black/10">
+              <div>
+                <p class="text-[10px] uppercase tracking-widest font-mono text-black/40 mb-4">Capabilities</p>
+                <ul class="space-y-2 text-sm font-medium">
+                  <li class="flex items-center gap-2"><i data-lucide="zap" class="w-3 h-3"></i> Product Design</li>
+                  <li class="flex items-center gap-2"><i data-lucide="code" class="w-3 h-3"></i> Full-stack Dev</li>
+                  <li class="flex items-center gap-2"><i data-lucide="globe" class="w-3 h-3"></i> Spatial UI</li>
+                  <li class="flex items-center gap-2"><i data-lucide="palette" class="w-3 h-3"></i> Branding</li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-widest font-mono text-black/40 mb-4">Experience</p>
+                <ul class="space-y-2 text-sm font-medium">
+                  <li>Senior Designer @ Aether</li>
+                  <li>Lead Developer @ Lumina</li>
+                  <li>Freelance Neural Architect</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-48 px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-12 opacity-0 scale-90 transition-all duration-1000" id="contact-content">
+          <h2 class="text-7xl md:text-9xl font-serif italic tracking-tighter">Let's Talk.</h2>
+          <p class="text-white/60 text-lg md:text-xl max-w-xl mx-auto">
+            Available for select collaborations and neural architecture consultations.
+          </p>
+          
+          <div class="flex flex-wrap justify-center gap-8 pt-12">
+            <a href="mailto:hello@lumina.design" class="group flex items-center gap-3 text-2xl font-serif italic hover:text-emerald-400 transition-colors">
+              <i data-lucide="mail" class="w-6 h-6"></i> hello@lumina.design
+            </a>
+          </div>
+
+          <div class="flex justify-center gap-12 pt-24 border-t border-white/10">
+            <a href="#" class="text-white/40 hover:text-white transition-colors"><i data-lucide="github" class="w-6 h-6"></i></a>
+            <a href="#" class="text-white/40 hover:text-white transition-colors"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+            <a href="#" class="text-white/40 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-12 px-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase tracking-[0.3em] text-white/20 font-mono">
+        <div>© 2024 Lumina Design Studio</div>
+        <div class="flex gap-8">
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+        </div>
+        <div>Built with Neural Precision</div>
+      </footer>
+
+      <!-- Custom Cursor Effect -->
+      <div class="fixed inset-0 pointer-events-none z-[100] mix-blend-difference">
+        <div class="absolute top-0 left-0 w-full h-full grid-bg opacity-5"></div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+
